@@ -1,0 +1,118 @@
+{
+  "_version": 4,
+  "_description": "setbodyfield 可用字段。所有字段名均来自 Assembly-CSharp.dll Body 类反射注册的真实字段。",
+  "fields": {
+    "mood": {
+      "label": "情绪",
+      "desc": "happiness 唯一字段，正=高兴，负=抑郁/悲伤",
+      "presets": [
+        { "label": "高兴 100", "cmd": "setbodyfield happiness 100" },
+        { "label": "高兴 50", "cmd": "setbodyfield happiness 50" },
+        { "label": "正常 0", "cmd": "setbodyfield happiness 0" },
+        { "label": "悲伤-50", "cmd": "setbodyfield happiness -50" },
+        { "label": "抑郁-100", "cmd": "setbodyfield happiness -100" }
+      ]
+    },
+    "adrenaline": {
+      "label": "肾上腺素",
+      "presets": [
+        { "label": "0", "cmd": "setbodyfield adrenaline 0" },
+        { "label": "50", "cmd": "setbodyfield adrenaline 50" },
+        { "label": "100", "cmd": "setbodyfield adrenaline 100" },
+        { "label": "200", "cmd": "setbodyfield adrenaline 200" },
+        { "label": "当前清0", "cmd": "setbodyfield curAdrenaline 0" }
+      ]
+    },
+    "blood": {
+      "label": "血液/心血管",
+      "presets": [
+        { "label": "血量 100", "cmd": "setbodyfield bloodVolume 100" },
+        { "label": "血量 50", "cmd": "setbodyfield bloodVolume 50" },
+        { "label": "血量 0", "cmd": "setbodyfield bloodVolume 0" },
+        { "label": "血氧 100", "cmd": "setbodyfield bloodOxygen 100" },
+        { "label": "血氧 50", "cmd": "setbodyfield bloodOxygen 50" },
+        { "label": "血氧 0", "cmd": "setbodyfield bloodOxygen 0" },
+        { "label": "心率 60", "cmd": "setbodyfield heartRate 60" },
+        { "label": "心率 120", "cmd": "setbodyfield heartRate 120" },
+        { "label": "心率 200", "cmd": "setbodyfield heartRate 200" },
+        { "label": "血压 120", "cmd": "setbodyfield bloodPressure 120" },
+        { "label": "血压 200", "cmd": "setbodyfield bloodPressure 200" },
+        { "label": "室颤归零", "cmd": "setbodyfield fibrillationProgress 0" }
+      ]
+    },
+    "hunger": {
+      "label": "饱食",
+      "presets": [
+        { "label": "0", "cmd": "setbodyfield hunger 0" },
+        { "label": "50", "cmd": "setbodyfield hunger 50" },
+        { "label": "100", "cmd": "setbodyfield hunger 100" }
+      ]
+    },
+    "thirst": {
+      "label": "水量",
+      "presets": [
+        { "label": "0", "cmd": "setbodyfield thirst 0" },
+        { "label": "50", "cmd": "setbodyfield thirst 50" },
+        { "label": "100", "cmd": "setbodyfield thirst 100" }
+      ]
+    },
+    "pain": {
+      "label": "疼痛",
+      "presets": [
+        { "label": "0", "cmd": "setbodyfield averagePain 0" },
+        { "label": "50", "cmd": "setbodyfield averagePain 50" },
+        { "label": "100", "cmd": "setbodyfield averagePain 100" }
+      ]
+    },
+    "temperature": {
+      "label": "体温",
+      "presets": [
+        { "label": "热 40\u2103", "cmd": "setbodyfield temperature 40" },
+        { "label": "正常 36\u2103", "cmd": "setbodyfield temperature 36" },
+        { "label": "冷 32\u2103", "cmd": "setbodyfield temperature 32" }
+      ]
+    },
+    "movement": {
+      "label": "移动/姿态",
+      "presets": [
+        { "label": "站立", "cmd": "setbodyfield standing true" },
+        { "label": "不站立", "cmd": "setbodyfield standing false" },
+        { "label": "着地", "cmd": "setbodyfield grounded true" },
+        { "label": "不着地", "cmd": "setbodyfield grounded false" },
+        { "label": "蹲下", "cmd": "setbodyfield crouching true" },
+        { "label": "不蹲", "cmd": "setbodyfield crouching false" },
+        { "label": "速度 5", "cmd": "setbodyfield maxSpeed 5" },
+        { "label": "速度 10", "cmd": "setbodyfield maxSpeed 10" },
+        { "label": "速度 20", "cmd": "setbodyfield maxSpeed 20" },
+        { "label": "跳跃 5", "cmd": "setbodyfield jumpSpeed 5" },
+        { "label": "跳跃 10", "cmd": "setbodyfield jumpSpeed 10" },
+        { "label": "推力 10", "cmd": "setbodyfield moveForce 10" },
+        { "label": "推力 20", "cmd": "setbodyfield moveForce 20" }
+      ]
+    }
+  },
+  "settime": {
+    "label": "时间",
+    "description": "设置游戏时间 (HH:MM 格式, 24小时制)",
+    "examples": [
+      "06:00",
+      "12:00",
+      "18:00",
+      "00:00"
+    ]
+  },
+  "setweather": {
+    "label": "天气",
+    "description": "设置游戏天气",
+    "presets": [
+      "clear",
+      "rain",
+      "storm",
+      "fog",
+      "snow",
+      "overcast",
+      "heavyrain",
+      "thunderstorm"
+    ]
+  }
+}

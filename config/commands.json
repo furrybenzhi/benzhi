@@ -1,0 +1,174 @@
+{
+  "_version": 2,
+  "_description": "所有命令格式模板。仅包含 Assembly-CSharp.dll RegisterAllCommands() 中验证过的真实命令。{target} = 目标选择器, {part} = 身体部位ID, {pos} = 位置, {cond} = 完整度, {amt} = 数量, {field} = 状态字段, {value} = 值, {layer} = 层编号, {time} = 时间, {weather} = 天气",
+  "medical_repair": [
+    {
+      "id": "heal",
+      "label": "完全治疗",
+      "format": "heal {target}",
+      "no_part_format": "heal",
+      "color": "#1a5c32",
+      "_source": "DLL: heal (无参数, 治疗全部肢体)"
+    },
+    {
+      "id": "coagulate",
+      "label": "止血",
+      "format": "coagulate {target}",
+      "no_part_format": "coagulate",
+      "color": "#7d4a10",
+      "_source": "DLL: coagulate (无参数, 停止全部出血+内出血)"
+    },
+    {
+      "id": "setlimbfield_mendbone",
+      "label": "接骨",
+      "format": "setlimbfield {part} broken false",
+      "no_part_format": "echo 请先选择身体部位",
+      "color": "#1a4a6e",
+      "_source": "DLL: setlimbfield + Limb.broken 字段"
+    },
+    {
+      "id": "setlimbfield_splint",
+      "label": "上夹板",
+      "format": "setlimbfield {part} splinted true",
+      "no_part_format": "echo 请先选择身体部位",
+      "color": "#1a4a6e",
+      "_source": "DLL: setlimbfield + Limb.splinted 字段"
+    },
+    {
+      "id": "setlimbfield_reduce",
+      "label": "复位脱臼",
+      "format": "setlimbfield {part} dislocated false",
+      "no_part_format": "echo 请先选择身体部位",
+      "color": "#1a4a6e",
+      "_source": "DLL: setlimbfield + Limb.dislocated 字段"
+    }
+  ],
+  "medical_harm": [
+    {
+      "id": "kill",
+      "label": "立即死亡",
+      "format": "kill",
+      "no_part_format": "kill",
+      "color": "#c0392b",
+      "_source": "DLL: kill (无参数, brainHealth=0)"
+    },
+    {
+      "id": "setlimbfield_breakbone",
+      "label": "折断骨骼",
+      "format": "setlimbfield {part} broken true",
+      "no_part_format": "echo 请先选择身体部位",
+      "color": "#3d1a4d",
+      "_source": "DLL: setlimbfield + Limb.broken 字段 (breakbone 不是真实命令)"
+    },
+    {
+      "id": "setlimbfield_dislocate",
+      "label": "脱臼",
+      "format": "setlimbfield {part} dislocated true",
+      "no_part_format": "echo 请先选择身体部位",
+      "color": "#3d1a4d",
+      "_source": "DLL: setlimbfield + Limb.dislocated 字段 (dislocate 不是真实命令)"
+    },
+    {
+      "id": "setlimbfield_cut",
+      "label": "造成割伤",
+      "format": "setlimbfield {part} skinHealth 0",
+      "no_part_format": "echo 请先选择身体部位",
+      "color": "#7d4a10",
+      "_source": "DLL: setlimbfield + Limb.skinHealth 字段 (cut 不是真实命令)"
+    },
+    {
+      "id": "setlimbfield_infect",
+      "label": "感染",
+      "format": "setlimbfield {part} infected true",
+      "no_part_format": "echo 请先选择身体部位",
+      "color": "#7d4a10",
+      "_source": "DLL: setlimbfield + Limb.infected 字段 (infect 不是真实命令)"
+    },
+    {
+      "id": "amputate",
+      "label": "截肢",
+      "format": "amputate {part} {target}",
+      "no_part_format": "amputate {target}",
+      "color": "#c0392b",
+      "_source": "DLL: amputate (1参数=肢体名)"
+    }
+  ],
+  "quick_commands": [
+    {
+      "id": "tp_cursor_self",
+      "label": "传送至光标",
+      "format": "tp cursor @m",
+      "color": "#1a4a6e"
+    },
+    {
+      "id": "tp_cursor_all",
+      "label": "传送所有人至光标",
+      "format": "tp cursor @a",
+      "color": "#1a4a6e"
+    },
+    {
+      "id": "heal_self",
+      "label": "治疗自己",
+      "format": "heal @m",
+      "color": "#1a5c32"
+    },
+    {
+      "id": "heal_all",
+      "label": "治疗所有人",
+      "format": "heal @a",
+      "color": "#1a5c32"
+    }
+  ],
+  "spawn": {
+    "format": "spawn {item_id} {pos} {cond} {amt}",
+    "pos_values": [
+      "player",
+      "cursor",
+      "0,0,0",
+      "1,0,0",
+      "0,1,0",
+      "0,0,1"
+    ],
+    "cond_values": [
+      "1.0",
+      "0.9",
+      "0.75",
+      "0.5",
+      "0.25",
+      "0.1"
+    ],
+    "amt_values": [
+      "1",
+      "5",
+      "10",
+      "20",
+      "50",
+      "100",
+      "200",
+      "500"
+    ]
+  },
+  "exitlayer": {
+    "format": "exitlayer {layer}"
+  },
+  "setbodyfield": {
+    "format": "setbodyfield {field} {value}"
+  },
+  "setlimbfield": {
+    "format": "setlimbfield {part} {field} {value}",
+    "description": "设置单个肢体字段。可用于截肢修复：setlimbfield <肢体> dismembered false"
+  },
+  "settime": {
+    "format": "settime {time}"
+  },
+  "setweather": {
+    "format": "setweather {weather}"
+  },
+  "target_selectors": [
+    "@m",
+    "@a",
+    "@c",
+    "@r",
+    "@p"
+  ]
+}

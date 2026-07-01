@@ -1,0 +1,41 @@
+{
+  "_version": 1,
+  "_description": "所有命令格式模板。{target} = 目标选择器, {part} = 身体部位ID, {pos} = 位置, {cond} = 完整度, {amt} = 数量, {field} = 状态字段, {value} = 值, {layer} = 层编号, {time} = 时间, {weather} = 天气",
+  "medical_repair": [
+    {"id": "heal", "label": "完全治疗", "format": "heal {part} {target}", "no_part_format": "heal {target}", "color": "#1a5c32"},
+    {"id": "coagulate", "label": "止血", "format": "coagulate {part} {target}", "no_part_format": "coagulate {target}", "color": "#7d4a10"}
+  ],
+  "medical_harm": [
+    {"id": "kill", "label": "杀死部位", "format": "kill {part} {target}", "no_part_format": "kill {target}", "color": "#c0392b"},
+    {"id": "breakbone", "label": "折断骨骼", "format": "breakbone {part} {target}", "no_part_format": "breakbone {target}", "color": "#3d1a4d"},
+    {"id": "dislocate", "label": "脱臼", "format": "dislocate {part} {target}", "no_part_format": "dislocate {target}", "color": "#3d1a4d"},
+    {"id": "cut", "label": "造成割伤", "format": "cut {part} {target}", "no_part_format": "cut {target}", "color": "#7d4a10"},
+    {"id": "infect", "label": "感染", "format": "infect {part} {target}", "no_part_format": "infect {target}", "color": "#7d4a10"},
+    {"id": "amputate", "label": "截肢", "format": "amputate {part} {target}", "no_part_format": "amputate {target}", "color": "#c0392b"}
+  ],
+  "quick_commands": [
+    {"id": "tp_cursor_self", "label": "传送至光标", "format": "tp cursor @m", "color": "#1a4a6e"},
+    {"id": "tp_cursor_all", "label": "传送所有人至光标", "format": "tp cursor @a", "color": "#1a4a6e"},
+    {"id": "heal_self", "label": "治疗自己", "format": "heal @m", "color": "#1a5c32"},
+    {"id": "heal_all", "label": "治疗所有人", "format": "heal @a", "color": "#1a5c32"}
+  ],
+  "spawn": {
+    "format": "spawn {item_id} {pos} {cond} {amt}",
+    "pos_values": ["player", "cursor", "0,0,0", "1,0,0", "0,1,0", "0,0,1"],
+    "cond_values": ["1.0", "0.9", "0.75", "0.5", "0.25", "0.1"],
+    "amt_values": ["1", "5", "10", "20", "50", "100", "200", "500"]
+  },
+  "exitlayer": {
+    "format": "exitlayer {layer}"
+  },
+  "setbodyfield": {
+    "format": "setbodyfield {field} {value}"
+  },
+  "settime": {
+    "format": "settime {time}"
+  },
+  "setweather": {
+    "format": "setweather {weather}"
+  },
+  "target_selectors": ["@m", "@a", "@c", "@r", "@p"]
+}
