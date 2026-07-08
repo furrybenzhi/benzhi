@@ -106,4 +106,3 @@ build.bat
 ## License
 
 Casualties Unknown 原作品版权归原作者所有。本工具为第三方辅助工具。
-*（内容由AI生成，仅供参考）*
